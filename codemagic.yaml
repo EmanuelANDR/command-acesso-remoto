@@ -36,7 +36,6 @@ workflows:
       - name: vcpkg (arm64-ios)
         script: |
           unset SDKROOT MACOSX_DEPLOYMENT_TARGET
-          echo "SDKROOT=" >> $CM_ENV
           git clone https://github.com/microsoft/vcpkg $HOME/vcpkg
           cd $HOME/vcpkg && git checkout $VCPKG_COMMIT_ID && ./bootstrap-vcpkg.sh -disableMetrics
           echo "VCPKG_ROOT=$HOME/vcpkg" >> $CM_ENV
