@@ -95,6 +95,7 @@ jobs:
             ./flutter/ios/Runner/bridge_generated.h
 
   topmost:
+    if: ${{ !startsWith(github.ref_name, 'command-android-') }}
     runs-on: windows-2022
     steps:
       - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
@@ -109,6 +110,7 @@ jobs:
           path: ./RustDeskTempTopMostWindow/WindowInjection/x64/Release/WindowInjection.dll
 
   windows:
+    if: ${{ !startsWith(github.ref_name, 'command-android-') }}
     needs: [bridge, topmost]
     runs-on: windows-2022
     steps:
@@ -203,7 +205,8 @@ jobs:
           path: ./saida
 
   android:
-    if: ${{ inputs.android != false && !startsWith(github.ref_name, 'command-lab-') }}
+    # push de tag: inputs vem vazio (null == false no GitHub), por isso a checagem do evento
+    if: ${{ (github.event_name == 'push' || inputs.android) && !startsWith(github.ref_name, 'command-lab-') }}
     needs: [bridge]
     runs-on: ubuntu-24.04
     steps:
