@@ -19,10 +19,8 @@ workflows:
         COMMAND_AR_HOST: 45.166.171.17
         VCPKG_COMMIT_ID: 9e593bb18ea69cc5095e012465dcd675a822ed0d
         RUST_VERSION: "1.75"
-    cache:
-      cache_paths:
-        - $HOME/.cache/vcpkg/archives
-        - $HOME/.cargo/registry
+        # a Codemagic deixa SDKROOT apontando para o SDK do macOS: as bibliotecas C (aom) saíam para macOS
+        VCPKG_BINARY_SOURCES: clear
     scripts:
       - name: Ferramentas
         script: |
@@ -37,6 +35,8 @@ workflows:
           git apply $CM_BUILD_DIR/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff || echo "patch já aplicado?"
       - name: vcpkg (arm64-ios)
         script: |
+          unset SDKROOT MACOSX_DEPLOYMENT_TARGET
+          echo "SDKROOT=" >> $CM_ENV
           git clone https://github.com/microsoft/vcpkg $HOME/vcpkg
           cd $HOME/vcpkg && git checkout $VCPKG_COMMIT_ID && ./bootstrap-vcpkg.sh -disableMetrics
           echo "VCPKG_ROOT=$HOME/vcpkg" >> $CM_ENV
