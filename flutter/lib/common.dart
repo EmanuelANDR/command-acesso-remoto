@@ -249,9 +249,9 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  static const Color accent = Color(0xFF1E66E0);
+  static const Color accent50 = Color(0x771E66E0);
+  static const Color accent80 = Color(0xAA1E66E0);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
   static const Color idColor = Color(0xFF00B6F0);
@@ -3061,7 +3061,7 @@ int versionCmp(String v1, String v2) {
 }
 
 String getWindowName({WindowType? overrideType}) {
-  final name = bind.mainGetAppNameSync();
+  const name = kCommandDisplayName;
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;
@@ -3778,7 +3778,7 @@ Widget loadPowered(BuildContext context) {
     cursor: SystemMouseCursors.click,
     child: GestureDetector(
       onTap: () {
-        launchUrl(Uri.parse('https://rustdesk.com'));
+        launchUrl(Uri.parse('https://trackershield.com.br'));
       },
       child: Opacity(
           opacity: 0.5,
@@ -3857,6 +3857,11 @@ class _LogoState extends State<_Logo> {
     );
   }
 }
+
+/// Nome mostrado (o nome interno do app não tem espaços).
+const kCommandDisplayName = 'Command Acesso Remoto';
+const kCommandSite = 'https://trackershield.com.br';
+const kCommandFonte = 'codigo-fonte.zip (vem junto com o instalador)';
 
 // max 300 x 60
 Widget loadLogo() => const _Logo();

@@ -1,0 +1,84 @@
+# Command Acesso Remoto — iPhone/iPad (TestFlight) na Codemagic. 12/11/2026.
+# ATENÇÃO: no iOS o RustDesk só CONTROLA outros computadores; o iPhone NÃO pode ser controlado (limite da Apple).
+# Variáveis: grupo "shield" (já existe): APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER,
+#   APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY.
+# Antes do 1º envio: o app "Command Acesso Remoto" (br.com.trackershield.acessoremoto) precisa existir no
+# App Store Connect (Apps -> "+" -> Novo app); a Apple não deixa criar o registro do app pela chave de API.
+# Bridge (código gerado Rust<->Dart): vem da pasta codemagic/bridge (copiado do job "bridge" do GitHub Actions).
+workflows:
+  ios-testflight:
+    name: iPhone - TestFlight (Command Acesso Remoto)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      groups: [shield]
+      flutter: 3.24.5
+      xcode: latest
+      vars:
+        BUNDLE_ID: br.com.trackershield.acessoremoto
+        COMMAND_AR_HOST: 45.166.171.17
+        VCPKG_COMMIT_ID: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+        RUST_VERSION: "1.75"
+    cache:
+      cache_paths:
+        - $HOME/.cache/vcpkg/archives
+        - $HOME/.cargo/registry
+    scripts:
+      - name: Ferramentas
+        script: |
+          brew install nasm yasm
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain $RUST_VERSION --profile minimal -c rustfmt
+          source $HOME/.cargo/env
+          rustup target add aarch64-apple-ios
+          echo "PATH=$HOME/.cargo/bin:$PATH" >> $CM_ENV
+      - name: Patch do flutter (igual ao RustDesk)
+        script: |
+          cd $(dirname $(dirname $(which flutter)))
+          git apply $CM_BUILD_DIR/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff || echo "patch já aplicado?"
+      - name: vcpkg (arm64-ios)
+        script: |
+          git clone https://github.com/microsoft/vcpkg $HOME/vcpkg
+          cd $HOME/vcpkg && git checkout $VCPKG_COMMIT_ID && ./bootstrap-vcpkg.sh -disableMetrics
+          echo "VCPKG_ROOT=$HOME/vcpkg" >> $CM_ENV
+          cd $CM_BUILD_DIR
+          $HOME/vcpkg/vcpkg install --triplet arm64-ios --x-install-root="$HOME/vcpkg/installed"
+      - name: Bridge gerado
+        script: |
+          cp codemagic/bridge/bridge_generated.rs codemagic/bridge/bridge_generated.io.rs src/
+          cp codemagic/bridge/generated_bridge.dart codemagic/bridge/generated_bridge.freezed.dart flutter/lib/
+          cp codemagic/bridge/bridge_generated.h flutter/ios/Runner/bridge_generated.h
+          cp codemagic/bridge/bridge_generated.h flutter/macos/Runner/bridge_generated.h
+      - name: Biblioteca Rust (iOS)
+        script: |
+          export VCPKG_ROOT=$HOME/vcpkg
+          echo "Servidor embutido: $COMMAND_AR_HOST"
+          cargo build --locked --features flutter,hwcodec --release --target aarch64-apple-ios --lib
+      - name: Identificador do app na Apple (cria se não existir)
+        script: |
+          BID=$(app-store-connect bundle-ids list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json \
+                | python3 -c "import json,sys; d=json.load(sys.stdin); print(d[0]['id'] if d else '')" 2>/dev/null || true)
+          if [ -z "$BID" ]; then
+            app-store-connect bundle-ids create "$BUNDLE_ID" --name "Command Acesso Remoto" --platform IOS
+          fi
+      - name: Certificado e perfil App Store
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project flutter/ios/Runner.xcodeproj
+      - name: Compilar IPA
+        script: |
+          cd flutter
+          flutter pub get
+          flutter build ipa --release --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - flutter/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        beta_groups:
+          - Equipe Shield
+        submit_to_app_store: false

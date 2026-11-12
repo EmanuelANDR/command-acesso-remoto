@@ -1,0 +1,24 @@
+Command Acesso Remoto — versão modificada do RustDesk 1.5.3
+==========================================================
+
+Este programa é uma versão MODIFICADA do RustDesk (https://github.com/rustdesk/rustdesk), tag 1.5.3,
+Copyright (C) Purslane Tech Pte. Ltd. e colaboradores do RustDesk, distribuído sob a
+GNU Affero General Public License v3.0 (arquivo LICENCE). As modificações também são AGPL-3.0.
+
+Modificado pela Shield em 12/11/2026 (aviso exigido pela AGPL-3.0, seção 5(a)):
+- nome mostrado "Command Acesso Remoto" (nome interno CommandAcessoRemoto; link commandacessoremoto://);
+- ícones e cor da marca Command/Shield;
+- servidor próprio e chave pública embutidos (45.166.171.17; trocáveis na compilação por
+  COMMAND_AR_HOST / COMMAND_AR_KEY);
+- busca de versão e atualização automática nos servidores do RustDesk desligadas;
+- links de site/privacidade apontando para a Shield; tela "Sobre" com aviso de licença, crédito ao
+  RustDesk e oferta do código-fonte;
+- identificadores dos apps: Android br.com.trackershield.acessoremoto, iOS br.com.trackershield.acessoremoto;
+- libs/hbb_common (commit fae47e0) incorporado ao repositório no lugar do submódulo;
+- workflows de compilação próprios (.github/workflows/command-build.yml e codemagic.yaml).
+
+"RustDesk" é marca do projeto RustDesk. Este programa não é afiliado nem endossado pelo projeto oficial.
+
+Código-fonte: quem recebe o programa recebe junto o arquivo codigo-fonte.zip desta mesma versão e pode
+pedir uma cópia à Shield, sem custo, por pelo menos 3 anos (AGPL-3.0, seções 6 e 13).
+Este programa é fornecido SEM QUALQUER GARANTIA (AGPL-3.0, seções 15 e 16).

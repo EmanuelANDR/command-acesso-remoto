@@ -1,0 +1,1 @@
+Arquivos gerados pelo job 'bridge' do GitHub Actions (flutter_rust_bridge 1.80.1) para a compilação iOS na Codemagic.

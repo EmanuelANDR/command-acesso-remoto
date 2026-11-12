@@ -68,7 +68,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("CommandAcessoRemoto".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -113,8 +113,18 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// Command Acesso Remoto: servidor e chave próprios (Shield). Na compilação dá para trocar por
+// COMMAND_AR_HOST / COMMAND_AR_KEY (ex.: variante de laboratório 192.168.1.202).
+pub const RENDEZVOUS_SERVERS: &[&str] = &[match option_env!("COMMAND_AR_HOST") {
+    Some(h) => h,
+    None => "45.166.171.17",
+}];
+pub const RS_PUB_KEY: &str = match option_env!("COMMAND_AR_KEY") {
+    Some(k) => k,
+    None => "FXd5IcPcuow4bq8gbklX4P1DVFOaheVxE0EY5d8249o=",
+};
+/// Nome mostrado ao usuário (o APP_NAME interno não pode ter espaço: vira serviço, pasta e esquema de link).
+pub const APP_DISPLAY_NAME: &str = "Command Acesso Remoto";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;

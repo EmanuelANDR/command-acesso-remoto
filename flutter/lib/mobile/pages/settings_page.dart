@@ -38,7 +38,7 @@ class SettingsPage extends StatefulWidget implements PageShape {
   State<SettingsPage> createState() => _SettingsState();
 }
 
-const url = 'https://rustdesk.com/';
+const url = 'https://trackershield.com.br/';
 
 enum KeepScreenOn {
   never,
@@ -1066,12 +1066,19 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 title: Text(translate("Version: ") + version),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('rustdesk.com',
+                  child: Text('trackershield.com.br',
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                       )),
                 ),
                 leading: Icon(Icons.info)),
+            SettingsTile(
+                onPressed: (context) async {
+                  await launchUrl(
+                      Uri.parse('https://www.gnu.org/licenses/agpl-3.0.html'));
+                },
+                title: Text('Baseado no RustDesk 1.5.3 © Purslane Tech Pte. Ltd. — licença AGPL-3.0, sem garantia. Código-fonte: codigo-fonte.zip (junto com o instalador) ou a pedido à Shield.'),
+                leading: Icon(Icons.gavel)),
             SettingsTile(
                 title: Text(translate("Build Date")),
                 value: Padding(
@@ -1099,7 +1106,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
-                  launchUrlString('https://rustdesk.com/privacy.html'),
+                  launchUrlString('https://trackershield.com.br/privacidade.html'),
               leading: Icon(Icons.privacy_tip),
             )
           ],
@@ -1207,17 +1214,18 @@ void showThemeSettings(OverlayDialogManager dialogManager) async {
 void showAbout(OverlayDialogManager dialogManager) {
   dialogManager.show((setState, close, context) {
     return CustomAlertDialog(
-      title: Text(translate('About RustDesk')),
+      title: Text('Sobre o $kCommandDisplayName'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
+        SizedBox(width: 260, child: Text('Baseado no RustDesk 1.5.3 © Purslane Tech Pte. Ltd. — licença AGPL-3.0, sem garantia. Código-fonte: codigo-fonte.zip (junto com o instalador) ou a pedido à Shield.')),
         InkWell(
             onTap: () async {
-              const url = 'https://rustdesk.com/';
+              const url = 'https://trackershield.com.br/';
               await launchUrl(Uri.parse(url));
             },
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('rustdesk.com',
+              child: Text('trackershield.com.br',
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),
