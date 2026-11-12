@@ -193,7 +193,9 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          # o instalador copia <nome-do-app>.exe: o executável precisa ter o nome interno do app
+          mv ../../rustdesk/rustdesk.exe ../../rustdesk/CommandAcessoRemoto.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/CommandAcessoRemoto.exe
           popd
           mkdir -p ./saida
           if [ "$COMMAND_AR_HOST" = "45.166.171.17" ]; then SUF=""; else SUF="-lab-$COMMAND_AR_HOST"; fi
