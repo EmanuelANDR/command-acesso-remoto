@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/command_licenca.dart';
 import 'package:flutter_hbb/common/widgets/audio_input.dart';
 import 'package:flutter_hbb/common/widgets/setting_widgets.dart';
 import 'package:flutter_hbb/consts.dart';
@@ -2631,33 +2632,12 @@ class _AboutState extends State<_About> {
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
-              Container(
-                decoration: const BoxDecoration(color: Color(0xFF0B3A9C)),
-                padding:
-                    const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
-                child: SelectionArea(
-                    child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '$kCommandDisplayName — distribuído pela Shield ($kCommandSite).\n'
-                            'Baseado no RustDesk 1.5.3 — Copyright © Purslane Tech Pte. Ltd. e colaboradores do RustDesk.\n'
-                            'Programa livre sob a licença GNU Affero General Public License v3.0 (AGPL-3.0), SEM QUALQUER GARANTIA. '
-                            'Você pode redistribuir e modificar este programa nos termos da AGPL-3.0: https://www.gnu.org/licenses/agpl-3.0.html\n'
-                            'Código-fonte completo desta versão (com as modificações da Shield): $kCommandFonte '
-                            '— ou peça à Shield (por 3 anos) e enviamos sem custo.\n'
-                            '"RustDesk" é marca do projeto RustDesk; este programa não é afiliado ao projeto oficial.\n$license',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                )),
-              ).marginSymmetric(vertical: 4.0)
+              InkWell(
+                  onTap: () => mostrarLicencas(context),
+                  child: Text(
+                    'Licenças',
+                    style: linkStyle,
+                  ).marginSymmetric(vertical: 4.0)),
             ],
           ).marginOnly(left: _kContentHMargin)
         ]),

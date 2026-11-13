@@ -228,7 +228,7 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(translate('agreement_tip'))
+                          Text('Ao instalar, você concorda com a política de privacidade da Shield.')
                               .marginOnly(bottom: em),
                           InkWell(
                             hoverColor: Colors.transparent,
@@ -240,7 +240,7 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                                 Icon(Icons.launch_outlined, size: 16)
                                     .marginOnly(right: 5),
                                 Text(
-                                  translate('End-user license agreement'),
+                                  translate('Privacy Statement'),
                                   style: const TextStyle(
                                       decoration: TextDecoration.underline),
                                 )

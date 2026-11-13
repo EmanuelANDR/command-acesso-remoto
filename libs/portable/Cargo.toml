@@ -2,7 +2,7 @@
 name = "rustdesk-portable-packer"
 version = "1.5.3"
 edition = "2021"
-description = "RustDesk Remote Desktop"
+description = "Command Acesso Remoto"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -27,7 +27,7 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Baseado no RustDesk (c) Purslane Tech Pte. Ltd. - licença AGPL-3.0"
+LegalCopyright = "Copyright (C) 2026 Shield"
 CompanyName = "Shield"
 ProductName = "Command Acesso Remoto"
 FileDescription = "Command Acesso Remoto"

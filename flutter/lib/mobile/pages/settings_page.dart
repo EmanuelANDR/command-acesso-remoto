@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common.dart';
+import '../../command_licenca.dart';
 import '../../common/widgets/dialog.dart';
 import '../../common/widgets/login.dart';
 import '../../consts.dart';
@@ -1074,10 +1075,9 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 leading: Icon(Icons.info)),
             SettingsTile(
                 onPressed: (context) async {
-                  await launchUrl(
-                      Uri.parse('https://www.gnu.org/licenses/agpl-3.0.html'));
+                  mostrarLicencas(context);
                 },
-                title: Text('Baseado no RustDesk 1.5.3 © Purslane Tech Pte. Ltd. — licença AGPL-3.0, sem garantia. Código-fonte: codigo-fonte.zip (junto com o instalador) ou a pedido à Shield.'),
+                title: Text('Licenças'),
                 leading: Icon(Icons.gavel)),
             SettingsTile(
                 title: Text(translate("Build Date")),
@@ -1217,7 +1217,6 @@ void showAbout(OverlayDialogManager dialogManager) {
       title: Text('Sobre o $kCommandDisplayName'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
-        SizedBox(width: 260, child: Text('Baseado no RustDesk 1.5.3 © Purslane Tech Pte. Ltd. — licença AGPL-3.0, sem garantia. Código-fonte: codigo-fonte.zip (junto com o instalador) ou a pedido à Shield.')),
         InkWell(
             onTap: () async {
               const url = 'https://trackershield.com.br/';

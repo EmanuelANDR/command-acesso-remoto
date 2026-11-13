@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "Command Acesso Remoto" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "rustdesk" "\0"
-            VALUE "LegalCopyright", "Baseado no RustDesk (c) Purslane Tech Pte. Ltd. - AGPL-3.0" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Shield" "\0"
             VALUE "OriginalFilename", "rustdesk.exe" "\0"
             VALUE "ProductName", "Command Acesso Remoto" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
