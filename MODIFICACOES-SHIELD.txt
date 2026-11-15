@@ -17,6 +17,9 @@ Modificado pela Shield em 12/11/2026 (aviso exigido pela AGPL-3.0, seção 5(a))
 - libs/hbb_common (commit fae47e0) incorporado ao repositório no lugar do submódulo;
 - workflows de compilação próprios (.github/workflows/command-build.yml e codemagic.yaml).
 
+15/11/2026: logo própria do Command Acesso Remoto (monitor + escudo + cursor + sinal, verde-azulado),
+ícones de iPhone, Android e Windows trocados (gerados de marca/command-acesso-remoto.svg).
+
 "RustDesk" é marca do projeto RustDesk. Este programa não é afiliado nem endossado pelo projeto oficial.
 
 Código-fonte: quem recebe o programa recebe junto o arquivo codigo-fonte.zip desta mesma versão e pode
