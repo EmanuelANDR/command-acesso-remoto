@@ -19,6 +19,7 @@ workflows:
         COMMAND_AR_HOST: 45.166.171.17
         VCPKG_COMMIT_ID: 9e593bb18ea69cc5095e012465dcd675a822ed0d
         RUST_VERSION: "1.75"
+        BUILD_OVERRIDE: "5"   # 28/12: build 5 da 1.5.3 (correção ITMS-91061)
         # a Codemagic deixa SDKROOT apontando para o SDK do macOS: as bibliotecas C (aom) saíam para macOS
         VCPKG_BINARY_SOURCES: clear
     scripts:
@@ -78,7 +79,14 @@ workflows:
         script: |
           cd flutter
           flutter pub get
-          flutter build ipa --release --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist
+          # 28/12/2026 (ITMS-91061): os pods antigos do Podfile.lock (DKImagePickerController 4.3.4, DKPhotoGallery 0.0.17,
+          # SwiftyGif) não têm manifesto de privacidade; as versões novas têm. Atualiza só esses + os plugins trocados.
+          (cd ios && pod repo update && pod update DKImagePickerController DKPhotoGallery SwiftyGif file_picker device_info_plus package_info_plus sqflite)
+          grep -E "DKImagePickerController/Core \(|DKPhotoGallery \(|SwiftyGif \(|file_picker \(|sqflite" ios/Podfile.lock || true
+          flutter build ipa --release --build-number=${BUILD_OVERRIDE:-$BUILD_NUMBER} --export-options-plist=/Users/builder/export_options.plist
+          # confere: todo framework do app tem PrivacyInfo.xcprivacy
+          APP=$(find build/ios/archive/Runner.xcarchive/Products/Applications -maxdepth 1 -name '*.app' | head -1)
+          for f in "$APP"/Frameworks/*.framework; do n=$(basename "$f" .framework); if find "$f" -name PrivacyInfo.xcprivacy | grep -q .; then echo "manifesto ok: $n"; else echo "SEM manifesto: $n"; fi; done
     artifacts:
       - flutter/build/ios/ipa/*.ipa
     publishing:
